@@ -9,13 +9,13 @@ agente = Agent(
     model=Groq(id="llama-3.1-8b-instant"),
     tools=[YFinanceTools()],
     instructions=[
-        "Você é um assistente financeiro.",
-        "SEMPRE apresente os valores numéricos em uma TABELA",
-    ],
+        "Você é um agente financeiro que captura cotações",
+        "Sempre mostre os resultados da pesquisa em formato de uma TABELA"
+        ],
     markdown=True,
 )
 
 try:
-    agente.print_response("Qual a cotação atual da APPLE, NVIDIA e MICROSOFT? exiba somente o valor")
+    agente.print_response("Qual a cotação atual da APPLE, NVIDIA e MICROSOFT? exiba somente o valor",stream=True)
 except Exception as e:
     print(f"Algo deu errado -> {e}")
